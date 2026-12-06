@@ -144,3 +144,41 @@ En este reto junté la lista enlazada dentro de `RegistroClinico` para que cada 
 | Eliminar la primera | **O(1)** | **O(n)** | La lista solo mueve `cabeza`; el arreglo (`shift`) corre todo lo que queda. |
 
 En resumen: si necesito agregar o quitar mucho al principio o crecer dinámicamente sin mover elementos, conviene la lista enlazada; si necesito saltar seguido a una posición exacta por número, conviene el arreglo.
+
+---
+
+## MiniReto 5: La sala de espera (una cola de turnos)
+
+### Dibujo de la cola con `frente` y `final`
+Primero encolo a **Lola**, luego a **Toby** y luego a **Mía**:
+```text
+frente                               final
+  |                                    |
+  v                                    v
+[Lola] ------> [Toby] ------> [Mía] -> null
+```
+
+Ahora desencolo una vez (sale Lola, que fue la primera en llegar):
+```text
+               frente                final
+                 |                     |
+                 v                     v
+               [Toby] ------> [Mía] -> null
+```
+
+Si sigo desencolando hasta vaciar la cola, tanto `frente` como `final` quedan en `null`.
+
+### Comparación real con 100.000 turnos
+Ejecutando `node pruebas/cola.js` con 100.000 turnos:
+- **Cola con nodos (`encolar` + `desencolar`):** ~16 ms (`15.993 ms`)
+- **Arreglo con `push` + `shift`:** ~379 ms (`379.383 ms`)
+
+| Operación | Cola con nodos | Arreglo (`push` / `shift`) |
+| :--- | :---: | :---: |
+| Encolar (entrar al final) | **O(1)** | **O(1)** amortizado |
+| Desencolar (sacar el primero) | **O(1)** | **O(n)** |
+| Ver el frente | **O(1)** | **O(1)** |
+| Saber si está vacía / tamaño | **O(1)** | **O(1)** |
+
+### ¿Por qué hay tanta diferencia?
+En mi `Cola` con nodos, sacar al primero solo consiste en mover la flecha `frente` al siguiente nodo; no importa si hay 5 o 100.000 turnos esperando, siempre hace el mismo paso. En cambio, en un arreglo, cuando llamas a `shift()` para quitar el elemento de la posición `0`, JavaScript tiene que correr todos los demás elementos un lugar hacia la izquierda. Hacer eso 100.000 veces se vuelve mucho más lento.
