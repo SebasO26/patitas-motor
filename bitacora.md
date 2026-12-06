@@ -206,3 +206,26 @@ Hay un solo consultorio y cada atención dura 20 minutos. Solo se puede atender 
 
 ### Comparación con el programa
 Al ejecutar `node src/simulacion.js`, el orden, las horas de atención, las esperas y los dos promedios coincidieron exactamente con mi cálculo manual. La clave fue registrar primero a las mascotas que llegan en un minuto dado (por ejemplo Rocky a las 9:00) antes de decidir a quién llamar cuando el consultorio se desocupa a esa misma hora.
+
+---
+
+## MiniReto 7: Deshacer y rehacer (la pila)
+
+### ¿Por qué construí la `Pila` con nodos?
+Elegí construir `Pila` usando mi clase `Nodo` por dos razones sencillas: primero, porque así reutilizo la misma pieza base que ya uso en `ListaEnlazada` y `Cola`; y segundo, porque apilar y desapilar en el tope son siempre **O(1)** exactos, solo moviendo la referencia `tope` sin depender de redimensionar un arreglo.
+
+### Traza de los 8 pasos en el Editor
+*(En cada pila, el elemento más a la izquierda es el tope).*
+
+| Paso | Operación | Historial de Lola | Pila de deshacer | Pila de rehacer |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `agregar A` | `[A]` | `[agregar(A)]` | `[]` |
+| 2 | `agregar B` | `[A, B]` | `[agregar(B), agregar(A)]` | `[]` |
+| 3 | `eliminar A` | `[B]` | `[eliminar(A), agregar(B), agregar(A)]` | `[]` |
+| 4 | `deshacer` | `[A, B]` | `[agregar(B), agregar(A)]` | `[eliminar(A)]` |
+| 5 | `deshacer` | `[A]` | `[agregar(A)]` | `[agregar(B), eliminar(A)]` |
+| 6 | `rehacer` | `[A, B]` | `[agregar(B), agregar(A)]` | `[eliminar(A)]` |
+| 7 | `agregar C` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(se vacía)* |
+| 8 | `rehacer` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(no hace nada)* |
+
+En el paso 7, como se hizo una acción nueva (`agregar C`), la pila de rehacer se vació por completo. Por eso en el paso 8 llamar a `rehacer()` devolvió `null` y no cambió nada, justo como pasa en cualquier editor de texto.
