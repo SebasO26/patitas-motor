@@ -182,3 +182,27 @@ Ejecutando `node pruebas/cola.js` con 100.000 turnos:
 
 ### ¿Por qué hay tanta diferencia?
 En mi `Cola` con nodos, sacar al primero solo consiste en mover la flecha `frente` al siguiente nodo; no importa si hay 5 o 100.000 turnos esperando, siempre hace el mismo paso. En cambio, en un arreglo, cuando llamas a `shift()` para quitar el elemento de la posición `0`, JavaScript tiene que correr todos los demás elementos un lugar hacia la izquierda. Hacer eso 100.000 veces se vuelve mucho más lento.
+
+---
+
+## MiniReto 6: Urgencias primero
+
+### Cálculo a mano de la mañana del sábado (antes de programar)
+Hay un solo consultorio y cada atención dura 20 minutos. Solo se puede atender a quien ya llegó, y siempre pasan primero las urgencias.
+
+| Orden | Mascota | Tipo | Hora llegada | Hora atención | Minutos de espera | Qué había en las colas al llamarlo |
+| :---: | :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | Toby | General | 08:00 | 08:00 | 0 | Urgencias: [] · Generales: [Toby] |
+| 2 | Luna | Urgencia | 08:10 | 08:20 | 10 | Urgencias: [Luna] · Generales: [Max, Simón] |
+| 3 | Kira | Urgencia | 08:25 | 08:40 | 15 | Urgencias: [Kira] · Generales: [Max, Simón, Nala] |
+| 4 | Rocky | Urgencia | 09:00 | 09:00 | 0 | Urgencias: [Rocky] · Generales: [Max, Simón, Nala] |
+| 5 | Max | General | 08:05 | 09:20 | 75 | Urgencias: [] · Generales: [Max, Simón, Nala] |
+| 6 | Simón | General | 08:20 | 09:40 | 80 | Urgencias: [] · Generales: [Simón, Nala] |
+| 7 | Nala | General | 08:40 | 10:00 | 80 | Urgencias: [] · Generales: [Nala] |
+
+**Promedios a mano:**
+- **Urgencias:** `(10 + 15 + 0) / 3 = 8.33 minutos`.
+- **Generales:** `(0 + 75 + 80 + 80) / 4 = 58.75 minutos`.
+
+### Comparación con el programa
+Al ejecutar `node src/simulacion.js`, el orden, las horas de atención, las esperas y los dos promedios coincidieron exactamente con mi cálculo manual. La clave fue registrar primero a las mascotas que llegan en un minuto dado (por ejemplo Rocky a las 9:00) antes de decidir a quién llamar cuando el consultorio se desocupa a esa misma hora.
