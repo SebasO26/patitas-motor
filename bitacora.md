@@ -85,3 +85,44 @@ Después: cabeza -> [A] -> [B] -> [C] -> null   (cola sigue en C)
 - `aArreglo()`: **O(n)** porque también recorre toda la lista para armar el arreglo.
 - `estaVacia()`: **O(1)** porque solo revisa si `tamanio === 0`.
 - `obtenerTamanio()`: **O(1)** porque devuelve el contador que ya mantengo actualizado.
+
+---
+
+## MiniReto 3: Corregir el historial sin romper la cadena
+
+### Dibujos de los tres casos al eliminar un nodo
+
+#### 1. Eliminar la cabeza
+Simplemente muevo `cabeza` al segundo nodo. Si ese nodo era el único de la lista, entonces `cabeza` y `cola` quedan en `null`.
+```text
+Antes:   cabeza -> [A] -> [B] -> [C] -> null
+Después:           cabeza -> [B] -> [C] -> null
+```
+
+#### 2. Eliminar un nodo intermedio
+Uso dos referencias mientras recorro: `anterior` y `actual`. Cuando encuentro el que quiero borrar, hago que `anterior.siguiente` salte a `actual` y apunte directo al que venía después.
+```text
+Antes:   [A] -> [B] -> [C] -> null
+          ^      ^
+      anterior actual
+
+Después: [A] --------> [C] -> null
+```
+
+#### 3. Eliminar la cola
+Hago que el penúltimo nodo (`anterior`) apunte a `null` y actualizo `cola` para que ahora sea `anterior`.
+```text
+Antes:   [A] -> [B] -> [C] -> null   (cola en C)
+                 ^      ^
+             anterior actual
+
+Después: [A] -> [B] -> null          (cola en B, y B.siguiente es null)
+```
+
+### Complejidad de las nuevas operaciones
+- `buscar(condicion)`: **O(n)** porque en el peor caso toca revisar desde la cabeza hasta el final.
+- `insertarDespuesDe(condicion, dato)`: **O(n)** porque primero hay que buscar el nodo de referencia; una vez encontrado, cambiar las flechas es inmediato.
+- `eliminar(condicion)`: **O(n)** porque hay que recorrer la lista para encontrar el nodo y saber cuál es su `anterior`.
+
+### ¿Por qué eliminar la cola necesita recorrer toda la lista?
+Aunque tengo la referencia directa a `cola`, en una lista **simplemente enlazada** las flechas solo van hacia adelante. Eso significa que desde la cola no puedo "mirar hacia atrás" para saber cuál es el penúltimo nodo. Como necesito que el penúltimo nodo ahora apunte a `null` y se vuelva la nueva cola, no me queda otra que arrancar desde `cabeza` y caminar hasta llegar al nodo que está justo antes de la cola.
