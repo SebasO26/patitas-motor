@@ -126,3 +126,21 @@ Después: [A] -> [B] -> null          (cola en B, y B.siguiente es null)
 
 ### ¿Por qué eliminar la cola necesita recorrer toda la lista?
 Aunque tengo la referencia directa a `cola`, en una lista **simplemente enlazada** las flechas solo van hacia adelante. Eso significa que desde la cola no puedo "mirar hacia atrás" para saber cuál es el penúltimo nodo. Como necesito que el penúltimo nodo ahora apunte a `null` y se vuelva la nueva cola, no me queda otra que arrancar desde `cabeza` y caminar hasta llegar al nodo que está justo antes de la cola.
+
+---
+
+## MiniReto 4: Patitas v0.1 (historiales completos)
+
+En este reto junté la lista enlazada dentro de `RegistroClinico` para que cada mascota tenga su propio historial separado, y armé `src/reporte.js` para ver todos los historiales, sus totales (Lola \$275.000, Toby \$265.000, Mía \$280.000) y la vacunación encontrada con `buscar`.
+
+### Comparación: ListaEnlazada vs. Arreglo
+
+| Operación | ListaEnlazada (con cabeza y cola) | Arreglo en JS | Comentario sencillo |
+| :--- | :---: | :---: | :--- |
+| Agregar al final | **O(1)** | **O(1)** (amortizado) | Las dos son rápidas al final. |
+| Agregar al inicio | **O(1)** | **O(n)** | El arreglo tiene que correr todos los elementos una posición. |
+| Acceder a la atención número `k` | **O(n)** | **O(1)** | El arreglo va directo al índice `k`; la lista tiene que caminar desde la cabeza. |
+| Buscar un dato | **O(n)** | **O(n)** | En ambas toca revisar uno por uno hasta encontrarlo. |
+| Eliminar la primera | **O(1)** | **O(n)** | La lista solo mueve `cabeza`; el arreglo (`shift`) corre todo lo que queda. |
+
+En resumen: si necesito agregar o quitar mucho al principio o crecer dinámicamente sin mover elementos, conviene la lista enlazada; si necesito saltar seguido a una posición exacta por número, conviene el arreglo.
