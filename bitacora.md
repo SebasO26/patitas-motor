@@ -282,3 +282,23 @@ En este reto junté todo lo construido hasta ahora dentro de `src/simulacion.js`
 ```
 
 Al agregar la subcategoría `"Oftalmología"` dentro de `"Especializada"`, las tres funciones pasaron automáticamente de 9 a 10 servicios y de profundidad 3 a 4 sin cambiar una sola línea de código.
+
+---
+
+## MiniReto 10: Buscar en profundidad (rutas y paquetes)
+
+### El error más común: aplicar el descuento en cada llamada recursiva
+Si en vez de separar la suma (`sumarPrecios`) del descuento (`precioPaquete`), yo hubiera aplicado el 10 % de descuento dentro de la misma función recursiva, pasaría esto con **"Cirugías"**:
+
+- **Forma correcta (descuento una sola vez al final):**
+  - Esterilización: \$280.000 + \$350.000 = \$630.000
+  - Limpieza dental: \$150.000
+  - Total de Cirugías: \$630.000 + \$150.000 = \$780.000
+  - Descuento del 10 % al final: \$780.000 × 0.9 = **\$702.000**
+
+- **Forma incorrecta (descuento en cada llamada):**
+  - Esterilización aplica 10 %: \$630.000 × 0.9 = \$567.000
+  - Limpieza dental aplica 10 %: \$150.000 × 0.9 = \$135.000
+  - Cirugías suma (\$567.000 + \$135.000 = \$702.000) y **vuelve a aplicar** otro 10 %: \$702.000 × 0.9 = **\$631.800**
+
+El resultado sale mal porque se termina aplicando descuento sobre descuento (en vez de 10 %, dio un 19 % real) y la clínica perdería \$70.200 en ese paquete. Por eso es mucho mejor dejar una función auxiliar que solo sume, y aplicar el descuento únicamente al final.

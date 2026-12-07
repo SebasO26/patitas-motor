@@ -90,9 +90,84 @@ function profundidad(categoria) {
   return 1 + maxSub;
 }
 
+// Busca un servicio por nombre y se detiene apenas lo encuentra (retorno temprano)
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+
+  return null;
+}
+
+// Devuelve un arreglo con la ruta completa hasta el servicio, o null si no existe
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const rutaSub = rutaDeServicio(sub, nombre);
+    if (rutaSub !== null) {
+      return [categoria.nombre, ...rutaSub];
+    }
+  }
+
+  return null;
+}
+
+// Auxiliar recursiva: suma todos los precios de una categoria y sus subcategorias
+function sumarPrecios(categoria) {
+  let total = 0;
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+  for (const sub of categoria.subcategorias) {
+    total += sumarPrecios(sub);
+  }
+  return total;
+}
+
+// Calcula el precio del paquete aplicando el 10% de descuento UNA sola vez al final
+function precioPaquete(categoria) {
+  const totalSinDescuento = sumarPrecios(categoria);
+  return totalSinDescuento * 0.9;
+}
+
+// Devuelve todos los servicios cuyo precio este entre min y max en cualquier nivel
+function serviciosEnRango(categoria, min, max) {
+  let resultado = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    resultado = resultado.concat(serviciosEnRango(sub, min, max));
+  }
+
+  return resultado;
+}
+
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
   profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango,
 };
