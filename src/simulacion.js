@@ -1,6 +1,6 @@
-const Recepcion = require("./Recepcion");
-const RegistroClinico = require("./RegistroClinico");
-const Editor = require("./Editor");
+const Recepcion = require("./dominio/Recepcion");
+const RegistroClinico = require("./dominio/RegistroClinico");
+const Editor = require("./dominio/Editor");
 
 // Convierte texto "8:05" a minutos desde las 00:00 (485)
 function aMinutos(horaTexto) {

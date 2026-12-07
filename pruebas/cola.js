@@ -1,4 +1,4 @@
-const Cola = require("../src/Cola");
+const Cola = require("../src/estructuras/Cola");
 
 console.log("=== Pruebas de Cola (Sala de espera) ===");
 

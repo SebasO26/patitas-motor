@@ -3,7 +3,7 @@ const {
   contarServicios,
   listarCatalogo,
   profundidad,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("=== Catálogo original de Patitas ===\n");
 listarCatalogo(catalogo);
@@ -36,7 +36,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("\n=== Pruebas de búsqueda, rutas y paquetes (MiniReto 10) ===");
 

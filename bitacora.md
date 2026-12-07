@@ -328,3 +328,27 @@ Esto ocurre porque cada llamada recursiva se queda abierta esperando en la pila 
 ### Decisión oficial para el motor Patitas
 - **`obtenerTamanio()`, `buscar()` y recorrido de costo total:** dejo las **versiones iterativas** como oficiales porque usan memoria constante **O(1)** y nunca se rompen aunque un historial crezca muchísimo (además `obtenerTamanio()` con contador es **O(1)** en tiempo).
 - **`imprimirAlReves()`:** dejo la **versión recursiva** para los historiales de las mascotas porque el código es muy corto, claro y un paciente veterinario en la vida real tiene decenas de atenciones (nunca 100.000). Para listas gigantes, tocaría usar un ciclo con una pila explícita.
+
+---
+
+## MiniReto 12: Patitas v1.0 (cierre de la semana)
+
+### Resumen de lo que construí en cada MiniReto
+1. **MiniReto 1:** Creé el proyecto, el repositorio en GitHub y la clase `Nodo`. Entendí con un ejemplo real de Lola cómo se enlazan nodos a mano y qué pasa si se rompe una flecha.
+2. **MiniReto 2:** Encapsulé los nodos en `ListaEnlazada` con `cabeza`, `cola` y `tamanio`, logrando insertar al inicio y al final en `O(1)`.
+3. **MiniReto 3:** Agregué `buscar`, `insertarDespuesDe` y `eliminar` cuidando todos los casos borde (lista vacía, único nodo, cabeza y cola).
+4. **MiniReto 4 (v0.1):** Construí `RegistroClinico` y `reporte.js` para manejar varias mascotas y comparé la lista enlazada contra un arreglo.
+5. **MiniReto 5:** Reutilicé `Nodo` para hacer `Cola` (FIFO) y comprobé con 100.000 turnos cuánto más rápida es frente a un arreglo con `shift()`.
+6. **MiniReto 6:** Creé `Recepcion` con dos colas (urgencias y generales) y simulé la mañana del sábado verificando a mano y en código los tiempos de espera.
+7. **MiniReto 7:** Creé `Pila` (LIFO) y `Editor` con dos pilas para poder deshacer y rehacer cambios en los historiales.
+8. **MiniReto 8 (v0.2):** Integré recepción, editor e historiales en una simulación completa, incluyendo un error simulado corregido con `deshacer()` y validación de sala vacía.
+9. **MiniReto 9:** Usé recursión para recorrer el catálogo anidado de servicios (contar, listar con sangría y medir profundidad).
+10. **MiniReto 10:** Amplié el catálogo con búsqueda temprana, rutas completas, paquetes con 10 % de descuento aplicado una sola vez y filtro por rango de precios.
+11. **MiniReto 11:** Probé versiones recursivas sobre `ListaEnlazada`, vi el desbordamiento de pila con 100.000 nodos y decidí qué versiones dejar como oficiales.
+12. **MiniReto 12 (v1.0):** Organicé el código en `src/estructuras/` y `src/dominio/`, creé `demo.js`, armé las pruebas finales en `pruebas/todo.js` y dejé lista la documentación en `README.md`.
+
+### Qué estructura elegí para cada problema y por qué
+- **Historiales clínicos → `ListaEnlazada`:** porque cada mascota va sumando atenciones sin límite fijo y a veces hay que insertar atenciones viejas al inicio o corregir registros en medio sin mover todo un arreglo.
+- **Sala de espera y urgencias → `Cola` (dos colas en `Recepcion`):** porque en una sala de espera siempre pasa primero quien llegó antes (FIFO), y con nodos sacar al frente siempre cuesta `O(1)`. Usar dos colas separadas resuelve las urgencias de forma muy simple y ordenada.
+- **Deshacer y rehacer → `Pila` (dos pilas en `Editor`):** porque siempre se revierte la última acción que se hizo (LIFO), y mover acciones entre la pila de deshacer y la de rehacer resuelve el comportamiento exacto de un editor.
+- **Catálogo de servicios → Recursión sobre objetos anidados:** porque una categoría puede tener subcategorías a cualquier profundidad, y la recursión permite recorrer todo sin escribir ciclos fijos por nivel.
