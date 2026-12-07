@@ -229,3 +229,17 @@ Elegí construir `Pila` usando mi clase `Nodo` por dos razones sencillas: primer
 | 8 | `rehacer` | `[A, B, C]` | `[agregar(C), agregar(B), agregar(A)]` | `[]` *(no hace nada)* |
 
 En el paso 7, como se hizo una acción nueva (`agregar C`), la pila de rehacer se vació por completo. Por eso en el paso 8 llamar a `rehacer()` devolvió `null` y no cambió nada, justo como pasa en cualquier editor de texto.
+
+---
+
+## MiniReto 8: Patitas v0.2 (la recepción completa)
+
+En este reto junté todo lo construido hasta ahora dentro de `src/simulacion.js`: los pacientes llegan a `Recepcion`, se atienden respetando la prioridad de urgencias, cada atención se guarda en el historial usando `Editor`, simulé una equivocación de la recepcionista con Max (que se corrigió con `deshacer()`) y agregué un aviso seguro cuando la sala queda vacía.
+
+### Resumen de estructuras del motor (v0.2)
+
+| Estructura | Principio | Uso en Patitas | Operaciones principales y complejidad |
+| :--- | :--- | :--- | :--- |
+| `ListaEnlazada` | Secuencial | Guardar el historial clínico de cada mascota | `agregarAlInicio` O(1), `agregarAlFinal` O(1), `buscar` O(n), `insertarDespuesDe` O(n), `eliminar` O(n), `recorrer` O(n) |
+| `Cola` | FIFO (primero en entrar, primero en salir) | Organizar turnos en la sala de espera (urgencias y generales) | `encolar` O(1), `desencolar` O(1), `verFrente` O(1), `estaVacia` O(1), `tamanio` O(1) |
+| `Pila` | LIFO (último en entrar, primero en salir) | Soportar deshacer y rehacer en el `Editor` de historiales | `apilar` O(1), `desapilar` O(1), `verTope` O(1), `estaVacia` O(1), `tamanio` O(1) |
