@@ -243,3 +243,42 @@ En este reto junté todo lo construido hasta ahora dentro de `src/simulacion.js`
 | `ListaEnlazada` | Secuencial | Guardar el historial clínico de cada mascota | `agregarAlInicio` O(1), `agregarAlFinal` O(1), `buscar` O(n), `insertarDespuesDe` O(n), `eliminar` O(n), `recorrer` O(n) |
 | `Cola` | FIFO (primero en entrar, primero en salir) | Organizar turnos en la sala de espera (urgencias y generales) | `encolar` O(1), `desencolar` O(1), `verFrente` O(1), `estaVacia` O(1), `tamanio` O(1) |
 | `Pila` | LIFO (último en entrar, primero en salir) | Soportar deshacer y rehacer en el `Editor` de historiales | `apilar` O(1), `desapilar` O(1), `verTope` O(1), `estaVacia` O(1), `tamanio` O(1) |
+
+---
+
+## MiniReto 9: El catálogo de servicios anidado
+
+### Diseño de las tres funciones recursivas (antes de programar)
+
+1. **`contarServicios(categoria)`**
+   - **Caso base:** implícito; cuando `subcategorias` está vacío, el ciclo `for...of` no corre y solo devuelve `categoria.servicios.length`.
+   - **Reducción:** llamar a `contarServicios(sub)` para cada subcategoría (cada subcategoría es un pedazo más pequeño del catálogo).
+   - **Combinación:** sumar los servicios propios con lo que devuelve cada llamada recursiva.
+
+2. **`listarCatalogo(categoria, nivel)`**
+   - **Caso base:** implícito; cuando no hay subcategorías termina después de imprimir el nombre y los servicios de esa categoría.
+   - **Reducción:** llamar a `listarCatalogo(sub, nivel + 1)` para cada subcategoría.
+   - **Combinación:** imprimir cada nivel con `"  ".repeat(nivel)` para que visualmente quede ordenada la jerarquía.
+
+3. **`profundidad(categoria)`**
+   - **Caso base:** si `categoria.subcategorias.length === 0`, la profundidad es `1`.
+   - **Reducción:** calcular `profundidad(sub)` en cada subcategoría.
+   - **Combinación:** tomar la profundidad máxima entre las subcategorías y sumarle `1` (por el nivel actual).
+
+### Traza de la pila de llamadas: `contarServicios` sobre "Cirugías"
+```text
+1. Entra contarServicios("Cirugías") -> servicios propios = 0, entra a subcategorías
+   [Pila: Cirugías]
+2. Entra contarServicios("Esterilización") -> servicios propios = 2, subcategorias = []
+   [Pila: Cirugías -> Esterilización]
+3. Sale contarServicios("Esterilización") -> devuelve 2 (total en Cirugías = 0 + 2 = 2)
+   [Pila: Cirugías]
+4. Entra contarServicios("Limpieza dental") -> servicios propios = 1, subcategorias = []
+   [Pila: Cirugías -> Limpieza dental]
+5. Sale contarServicios("Limpieza dental") -> devuelve 1 (total en Cirugías = 2 + 1 = 3)
+   [Pila: Cirugías]
+6. Sale contarServicios("Cirugías") -> devuelve 3
+   [Pila: vacía]
+```
+
+Al agregar la subcategoría `"Oftalmología"` dentro de `"Especializada"`, las tres funciones pasaron automáticamente de 9 a 10 servicios y de profundidad 3 a 4 sin cambiar una sola línea de código.
