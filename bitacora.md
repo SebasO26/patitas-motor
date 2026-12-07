@@ -302,3 +302,29 @@ Si en vez de separar la suma (`sumarPrecios`) del descuento (`precioPaquete`), y
   - Cirugías suma (\$567.000 + \$135.000 = \$702.000) y **vuelve a aplicar** otro 10 %: \$702.000 × 0.9 = **\$631.800**
 
 El resultado sale mal porque se termina aplicando descuento sobre descuento (en vez de 10 %, dio un 19 % real) y la clínica perdería \$70.200 en ese paquete. Por eso es mucho mejor dejar una función auxiliar que solo sume, y aplicar el descuento únicamente al final.
+
+---
+
+## MiniReto 11: El historial, de forma recursiva
+
+### ¿Por qué `imprimirAlReves()` funciona sin arreglos ni pilas?
+Porque JavaScript ya tiene su propia **pila de llamadas** (call stack). Cuando `imprimirAlReves` entra al primer nodo, **todavía no imprime nada**: primero llama a la función con el siguiente nodo, y así hasta llegar al final (`null`). Cuando empieza a devolverse, las llamadas van saliendo en orden inverso (la última que entró es la primera que sale, igual que una pila LIFO), así que imprime primero la atención más reciente y al final la más antigua.
+
+### ¿Qué pasó con las 100.000 atenciones?
+Al ejecutar `listaGigante.tamanioRecursivo()` con 100.000 nodos, el programa lanzó:
+`RangeError: Maximum call stack size exceeded`
+
+Esto ocurre porque cada llamada recursiva se queda abierta esperando en la pila de llamadas hasta llegar al último nodo. Con 100.000 nodos, se necesitan 100.000 espacios en memoria (`O(n)` de memoria en la pila), y eso supera el límite de llamadas anidadas que permite Node.js.
+
+### Comparación: versión iterativa vs. versión recursiva
+
+| Operación | Iterativa (Tiempo) | Iterativa (Memoria) | Recursiva (Tiempo) | Recursiva (Memoria) |
+| :--- | :---: | :---: | :---: | :---: |
+| Obtener tamaño | **O(1)** *(con contador)* / O(n) | **O(1)** | **O(n)** | **O(n)** *(pila de llamadas)* |
+| Costo total | **O(n)** | **O(1)** | **O(n)** | **O(n)** *(pila de llamadas)* |
+| Buscar | **O(n)** | **O(1)** | **O(n)** | **O(n)** *(pila de llamadas)* |
+| Imprimir al revés | **O(n)** *(usando pila extra)* | **O(n)** | **O(n)** | **O(n)** *(pila de llamadas)* |
+
+### Decisión oficial para el motor Patitas
+- **`obtenerTamanio()`, `buscar()` y recorrido de costo total:** dejo las **versiones iterativas** como oficiales porque usan memoria constante **O(1)** y nunca se rompen aunque un historial crezca muchísimo (además `obtenerTamanio()` con contador es **O(1)** en tiempo).
+- **`imprimirAlReves()`:** dejo la **versión recursiva** para los historiales de las mascotas porque el código es muy corto, claro y un paciente veterinario en la vida real tiene decenas de atenciones (nunca 100.000). Para listas gigantes, tocaría usar un ciclo con una pila explícita.

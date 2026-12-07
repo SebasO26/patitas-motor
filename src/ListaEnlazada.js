@@ -135,6 +135,65 @@ class ListaEnlazada {
   obtenerTamanio() {
     return this.tamanio;
   }
+
+  // --- Operaciones recursivas (MiniReto 11) ---
+
+  // Auxiliar recursiva para contar nodos
+  _tamanioDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+    return 1 + this._tamanioDesde(nodo.siguiente);
+  }
+
+  tamanioRecursivo() {
+    return this._tamanioDesde(this.cabeza);
+  }
+
+  // Auxiliar recursiva para sumar el costo de las atenciones
+  _costoDesde(nodo) {
+    if (nodo === null) {
+      return 0;
+    }
+    return (nodo.dato.costo || 0) + this._costoDesde(nodo.siguiente);
+  }
+
+  costoTotalRecursivo() {
+    return this._costoDesde(this.cabeza);
+  }
+
+  // Auxiliar recursiva para buscar un dato
+  _buscarDesde(nodo, condicion) {
+    if (nodo === null) {
+      return null;
+    }
+    if (condicion(nodo.dato)) {
+      return nodo.dato;
+    }
+    return this._buscarDesde(nodo.siguiente, condicion);
+  }
+
+  buscarRecursivo(condicion) {
+    return this._buscarDesde(this.cabeza, condicion);
+  }
+
+  // Auxiliar recursiva para imprimir de la mas reciente a la mas antigua
+  _imprimirAlRevesDesde(nodo, callback) {
+    if (nodo === null) {
+      return;
+    }
+    // Primero bajamos hasta el final y al regresar vamos imprimiendo
+    this._imprimirAlRevesDesde(nodo.siguiente, callback);
+    if (callback) {
+      callback(nodo.dato);
+    } else {
+      console.log(nodo.dato);
+    }
+  }
+
+  imprimirAlReves(callback) {
+    this._imprimirAlRevesDesde(this.cabeza, callback);
+  }
 }
 
 module.exports = ListaEnlazada;
